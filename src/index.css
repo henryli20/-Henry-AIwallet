@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 8%;
+    --foreground: 210 40% 80%;
+    --card: 220 25% 13%;
+    --card-foreground: 210 40% 80%;
+    --popover: 220 25% 13%;
+    --popover-foreground: 210 40% 80%;
+    --primary: 200 95% 60%;
+    --primary-foreground: 220 30% 8%;
+    --secondary: 220 20% 20%;
+    --secondary-foreground: 210 40% 80%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 230 90% 73%;
+    --accent-foreground: 220 30% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 200 95% 60%;
+    --radius: 0.75rem;
+    --sidebar-background: 220 25% 13%;
+    --sidebar-foreground: 210 40% 80%;
+    --sidebar-primary: 200 95% 60%;
+    --sidebar-primary-foreground: 220 30% 8%;
+    --sidebar-accent: 220 20% 20%;
+    --sidebar-accent-foreground: 210 40% 80%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 200 95% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[#0B1120] text-[#94A3B8] antialiased;
+    font-family: 'Inter', -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#151E32]/80 backdrop-blur-md border border-[#2A3650]/50 rounded-2xl;
+  }
+
+  .glass-input {
+    @apply bg-[#1E293B]/80 border border-[#2A3650] rounded-xl text-white placeholder:text-[#475569] 
+           focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 transition-all duration-300;
+  }
+
+  .glow-btn-primary {
+    @apply bg-[#38BDF8] text-[#0B1120] font-semibold rounded-xl px-6 py-3 
+           hover:bg-[#7DD3FC] hover:shadow-[0_0_20px_rgba(56,189,248,0.3)] 
+           active:scale-[0.98] transition-all duration-300;
+  }
+
+  .glow-btn-secondary {
+    @apply bg-transparent border border-[#38BDF8] text-[#38BDF8] font-semibold rounded-xl px-6 py-3 
+           hover:bg-[#38BDF8]/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.2)] 
+           active:scale-[0.98] transition-all duration-300;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .eth-address {
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    @apply text-sm tracking-wide;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(56, 189, 248, 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), 0 0 40px rgba(129, 140, 248, 0.2);
+    }
+  }
+}
